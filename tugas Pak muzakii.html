@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adopsi Hewan - PBO Polymorphism</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+    header {
+      background-color: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    nav a.active {
+      text-decoration: underline;
+    }
+    section {
+      padding: 30px;
+      display: none;
+    }
+    section.active {
+      display: block;
+    }
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background-color: #e6f5ea;
+    }
+    .btn {
+      display: inline-block;
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #4CAF50;
+      color: white;
+      margin-top: 40px;
+    }
+    #pet-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      padding: 20px;
+    }
+    .pet-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+      padding: 20px;
+      width: 220px;
+      text-align: center;
+    }
+    .pet-card h3 {
+      margin: 10px 0;
+    }
+    .pet-card p {
+      font-style: italic;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🐾 Adopsi Hewan</h1>
+    <nav>
+      <a onclick="showPage('home')" class="active" id="nav-home">Home</a>
+      <a onclick="showPage('about')" id="nav-about">Tentang</a>
+      <a onclick="showPage('pets')" id="nav-pets">Hewan</a>
+    </nav>
+  </header>
+
+  <!-- 🏠 Halaman HOME -->
+  <section id="home" class="active hero">
+    <h2>Selamat Datang!</h2>
+    <p>Temukan teman baru dengan mengadopsi hewan peliharaan yang lucu dan setia.</p>
+    <span class="btn" onclick="showPage('pets')">Lihat Hewan</span>
+  </section>
+
+  <!-- 📘 Halaman ABOUT -->
+  <section id="about">
+    <h2>Tentang Kami</h2>
+    <p>
+      Website ini dibuat sebagai contoh penerapan konsep <strong>Polymorphism</strong> dalam mata kuliah
+      <strong>Pemrograman Berorientasi Objek (PBO)</strong>.
+    </p>
+    <p>
+      Kami percaya setiap hewan berhak mendapatkan rumah baru yang penuh kasih sayang. 
+      Dalam contoh ini, konsep OOP ditunjukkan lewat perbedaan suara tiap hewan 
+      meskipun semua berasal dari class induk yang sama.
+    </p>
+  </section>
+
+  <!-- 🐶 Halaman PETS -->
+  <section id="pets">
+    <h2>Daftar Hewan yang Tersedia</h2>
+    <div id="pet-list"></div>
+  </section>
+
+  <footer>
+    <p>© 2025 Adopsi Hewan. Semua Hak Dilindungi.</p>
+  </footer>
+
+  <script>
+    // ========= NAVIGASI 3 HALAMAN =========
+    function showPage(pageId) {
+      // Sembunyikan semua halaman
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      // Tampilkan halaman yang dipilih
+      document.getElementById(pageId).classList.add("active");
+
+      // Update menu aktif
+      document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+      document.getElementById("nav-" + pageId).classList.add("active");
+    }
+
+    // ========= PENERAPAN POLYMORPHISM =========
+    class Hewan {
+      constructor(nama) {
+        this.nama = nama;
+      }
+      bersuara() {
+        return "Hewan ini bersuara...";
+      }
+    }
+
+    class Kucing extends Hewan {
+      bersuara() {
+        return "Meong! Aku kucing lucu 🐱";
+      }
+    }
+
+    class Anjing extends Hewan {
+      bersuara() {
+        return "Guk guk! Aku anjing setia 🐶";
+      }
+    }
+
+    class Burung extends Hewan {
+      bersuara() {
+        return "Cuit cuit! Aku burung ceria 🐦";
+      }
+    }
+
+    // Polymorphism in action
+    const daftarHewan = [
+      new Kucing("Miko"),
+      new Anjing("Buddy"),
+      new Burung("Cici")
+    ];
+
+    // Tampilkan daftar hewan ke halaman
+    const petList = document.getElementById("pet-list");
+    daftarHewan.forEach(hewan => {
+      const card = document.createElement("div");
+      card.className = "pet-card";
+      card.innerHTML = `
+        <h3>${hewan.nama}</h3>
+        <p>${hewan.bersuara()}</p>
+      `;
+      petList.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>
